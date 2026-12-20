@@ -15,7 +15,7 @@
         treefmt-nix.follows = "treefmt-nix";
       };
     };
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     pre-commit-hooks = {
       url = "github:cachix/pre-commit-hooks.nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -180,7 +180,8 @@
               "${name}-deny" = craneLib.cargoDeny (
                 commonArgs
                 // {
-                  cargoDenyChecks = "--config ${./deny.toml} bans licenses sources";
+                  cargoDenyExtraArgs = "--config ${./deny.toml}";
+                  cargoDenyChecks = "bans licenses sources";
                   # Crane passes these arguments to Cargo before the deny subcommand.
                   cargoExtraArgs = "";
                 }
@@ -378,7 +379,8 @@
           };
           smart-leds-fx-deny = library.craneLib.cargoDeny {
             inherit (library.commonArgs) src;
-            cargoDenyChecks = "--config ${./deny.toml} bans licenses sources";
+            cargoDenyExtraArgs = "--config ${./deny.toml}";
+            cargoDenyChecks = "bans licenses sources";
           };
         };
         devShells = lib.mapAttrs (_board: value: value.devShell) boards // {
