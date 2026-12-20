@@ -404,6 +404,7 @@ dependencies = [
  "esp-metadata-generated 0.7.0",
  "esp-println",
  "heapless",
+ "log",
  "riscv",
  "xtensa-lx",
 ]
@@ -514,6 +515,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "esp-log"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "46f7e7703084499d1fc41d9c595ba0920c6ddf45e0b1d0c531cdea498925ad2c"
+dependencies = [
+ "critical-section",
+ "document-features",
+ "embedded-io 0.7.1",
+ "log",
+]
+
+[[package]]
 name = "esp-metadata-generated"
 version = "0.5.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -538,7 +551,6 @@ dependencies = [
  "esp-metadata-generated 0.7.0",
  "esp-sync",
  "log",
- "portable-atomic",
 ]
 
 [[package]]
@@ -1154,7 +1166,7 @@ dependencies = [
  "esp-backtrace",
  "esp-bootloader-esp-idf",
  "esp-hal",
- "esp-println",
+ "esp-log",
  "smart-leds",
  "smart-leds-fx",
  "ws2812-spi",

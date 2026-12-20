@@ -10,3 +10,7 @@ rustflags = [
 
 [build]
 target = "riscv32imc-unknown-none-elf"
+
+[env]
+# Without this, esp-log 0.1 disables all logging, which includes panic messages.
+ESP_LOG = "info"

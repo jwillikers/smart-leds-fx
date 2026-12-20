@@ -35,6 +35,9 @@ fn main() -> ! {
 
     let peripherals = esp_hal::init(esp_hal::Config::default());
 
+    // Print panic messages over UART0, which is connected to the USB port.
+    esp_log::init_uart!(peripherals);
+
     let spi = Spi::new(
         peripherals.SPI2,
         Config::default()

@@ -26,8 +26,8 @@ repository = "https://github.com/jwillikers/smart-leds-fx"
 [dependencies]
 esp-backtrace = { version = "0.21", features = [
   "esp32c3",
+  "log-04",
   "panic-handler",
-  "println",
 ] }
 esp-bootloader-esp-idf = { version = "0.7", features = ["esp32c3"] }
 # The examples use the delay module and the SPI driver's with_cs method, which are unstable in esp-hal.
@@ -36,7 +36,7 @@ esp-hal = { version = "1.3", features = [
   "exception-handler",
   "unstable",
 ] }
-esp-println = { version = "0.19", features = ["esp32c3"] }
+esp-log = { version = "0.1", features = ["esp32c3", "log-04"] }
 smart-leds = "0.4"
 ws2812-spi = "0.5"
 
